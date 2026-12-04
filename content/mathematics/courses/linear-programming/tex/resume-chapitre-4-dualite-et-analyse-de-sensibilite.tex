@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% Langue : babel-french s'il est installé, sinon repli sans erreur
+\IfFileExists{french.ldf}{%
+  \usepackage[french]{babel}%
+}{%
+  \usepackage[english]{babel}%
+  \addto\captionsenglish{\renewcommand{\contentsname}{Table des matières}%
+    \renewcommand{\proofname}{Preuve}}%
+}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\headheight}{14pt}
+\setlist{itemsep=1pt,topsep=2pt}
+\renewcommand{\arraystretch}{1.35}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Chapitre 4 -- Dualité et analyse de sensibilité}
+\fancyhead[R]{\small Programmation linéaire}
+\fancyfoot[C]{\small\thepage}
+\hypersetup{colorlinks=true,linkcolor=black}
+
+\usepackage{tikz}
+
+% ---------- Encadrés (même style que le chapitre 2) ----------
+\tcbset{defstyle/.style={colback=blue!4,colframe=blue!50!black,fonttitle=\bfseries,breakable,left=4pt,right=4pt,top=2pt,bottom=2pt}}
+\newtcolorbox{definition}[1][]{defstyle,title={Définition\ifx\relax#1\relax\else\ (#1)\fi}}
+\newtcolorbox{theoreme}[1][]{defstyle,colback=red!3,colframe=red!50!black,title={Théorème\ifx\relax#1\relax\else\ (#1)\fi}}
+\newtcolorbox{proposition}[1][]{defstyle,colback=red!3,colframe=red!50!black,title={Proposition\ifx\relax#1\relax\else\ (#1)\fi}}
+\newtcolorbox{exemple}{defstyle,colback=orange!5,colframe=orange!60!black,title={Exemple}}
+\newtcolorbox{remarque}{defstyle,colback=gray!8,colframe=gray!60,title={Remarque}}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Chapitre 4 : Dualité et analyse de sensibilité}\\[6pt]
+{\large Résumé de cours --- Module : Programmation linéaire}
+\end{center}
+\vspace{2pt}
+\tableofcontents
+\vspace{4pt}
+
+\section{Introduction : le problème de l'agriculteur}
+\[
+\max Z=100x_1+200x_2\quad\text{s.c.}\quad\begin{cases}x_1+x_2\le150&\text{(terrain)}\\4x_1+2x_2\le440&\text{(eau)}\\x_1+4x_2\le480&\text{(main d'œuvre)}\\x_1\le90&\text{(permis tomates)}\\x_1,x_2\ge0\end{cases}
+\]
+Optimum : $(x_1^*,x_2^*)=(40,110)$, $Z^*=26\,000$ DT.
+
+\subsection{Interprétation économique}
+Un entrepreneur veut acheter toutes les ressources aux prix unitaires $u_1,\dots,u_4$ en payant le moins possible, mais l'agriculteur n'accepte que si la vente lui rapporte au moins autant que chaque culture :
+\[
+\min W=150u_1+440u_2+480u_3+90u_4\quad\text{s.c.}\quad\begin{cases}u_1+4u_2+u_3+u_4\ge100\\u_1+2u_2+4u_3\ge200\\u_i\ge0\end{cases}
+\]
+C'est le programme \emph{dual} du programme initial (\emph{primal}).
+
+\section{Lien entre primal et dual}
+\[
+\text{Primal : }\begin{cases}\max Z=C^TX\\AX\le b\\X\ge0\end{cases}\qquad\qquad\text{Dual : }\begin{cases}\min W=b^TU\\A^TU\ge C\\U\ge0\end{cases}
+\]
+\begin{center}
+\begin{tabular}{cc}
+\toprule
+\textbf{PL de maximisation} & \textbf{PL de minimisation}\\
+\midrule
+$n$ variables, $m$ contraintes & $n$ contraintes, $m$ variables\\
+matrice $A$ & matrice $A^T$\\
+coefficients objectif $C$ & seconds membres $C$\\
+seconds membres $b$ & coefficients objectif $b$\\
+\midrule
+contrainte $=$ & variable libre\\
+contrainte $\le$ & variable $\ge0$\\
+contrainte $\ge$ & variable $\le0$\\
+\midrule
+variable libre & contrainte $=$\\
+variable $\ge0$ & contrainte $\ge$\\
+variable $\le0$ & contrainte $\le$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Exemple : le pharmacien}
+Primal ($x_1,x_2$ : sachets de poudres X et Y) :
+\[
+\min Z=60x_1+90x_2\ \ \text{s.c.}\ \ 20x_1+5x_2\ge25,\ \ 30x_1+20x_2\ge60,\ \ 5x_1+10x_2\ge15,\ \ x\ge0.
+\]
+Dual ($u_1,u_2,u_3$ : prix unitaires des vitamines A, B, C que le fournisseur ne doit pas dépasser pour rester compétitif) :
+\[
+\max W=25u_1+60u_2+15u_3\ \ \text{s.c.}\ \ 20u_1+30u_2+5u_3\le60,\ \ 5u_1+20u_2+10u_3\le90,\ \ u\ge0.
+\]
+
+\section{Résultats théoriques}
+\begin{theoreme}[Dualité]
+Pour le primal en $\max$ :
+\begin{enumerate}
+  \item le dual du dual est le primal ;
+  \item \emph{dualité faible} : pour $X,U$ admissibles, $C^TX\le b^TU$ ;
+  \item si $X,U$ admissibles vérifient $C^TX=b^TU$, ils sont optimaux ;
+  \item si l'un des deux a une solution optimale, l'autre aussi, avec la même valeur ;
+  \item si les deux sont réalisables, les deux ont des solutions optimales de même valeur.
+\end{enumerate}
+\end{theoreme}
+\begin{proposition}[Quatre cas possibles]
+(i) les deux ont un optimum ; (ii) primal non borné et dual irréalisable ; (iii) primal irréalisable et dual non borné ; (iv) les deux irréalisables.
+\end{proposition}
+
+\section{Coût marginal et contraintes saturées}
+\begin{definition}[Coût (valeur) marginal]
+Amélioration de la valeur optimale de l'objectif par unité supplémentaire du second membre d'une contrainte. Pour un problème de production au moindre coût, c'est la dépense supplémentaire minimale due à une unité de plus du bien.
+\end{definition}
+\begin{definition}[Contrainte saturée]
+Contrainte vérifiée avec égalité à l'optimum ; sinon elle est \emph{non saturée}.
+\end{definition}
+\begin{itemize}
+  \item Écart non nul à l'optimum : ressource excédentaire, valeur marginale nulle.
+  \item Écart nul : ressource épuisée ; sa valeur marginale est en général non nulle.
+\end{itemize}
+
+\subsection{Lecture du tableau optimal (agriculteur)}
+\begin{center}
+\begin{tabular}{c|cccccc|c}
+\toprule
+Base & $x$ & $y$ & $e_1$ & $e_2$ & $e_3$ & $e_4$ & $b$\\
+\midrule
+$x$ & 1 & 0 & $4/3$ & 0 & $-1/3$ & 0 & 40\\
+$e_2$ & 0 & 0 & $-14/3$ & 1 & $2/3$ & 0 & 60\\
+$y$ & 0 & 1 & $-1/3$ & 0 & $1/3$ & 0 & 110\\
+$e_4$ & 0 & 0 & $-4/3$ & 0 & $1/3$ & 1 & 50\\
+\midrule
+$-Z$ & 0 & 0 & $-200/3$ & 0 & $-100/3$ & 0 & $-26000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+D'où $Z=26000-\frac{200}{3}e_1-\frac{100}{3}e_3$. Les coûts marginaux donnent la solution du dual : $u^*=(\frac{200}{3},0,\frac{100}{3},0)$.
+Le terrain et la main d'œuvre sont saturés ; l'eau a un excédent de 60 m$^3$ (valeur nulle). Ajouter 3 ha ($e_1=-3$) augmente le revenu de $200$ DT : $Z=26\,200$.
+
+\section{Passage du dual au primal}
+Au tableau optimal, les variables de décision d'un problème correspondent aux variables d'écart de l'autre.
+\begin{theoreme}[Écarts complémentaires]
+$x^*$ réalisable est optimale ssi il existe $u^*$ réalisable pour le dual tel que
+\[
+\Big(b_i-\sum_{j=1}^{n}a_{ij}x_j^*\Big)u_i^*=0\ \ (i=1,\dots,m),\qquad\Big(c_j-\sum_{i=1}^{m}a_{ij}u_i^*\Big)x_j^*=0\ \ (j=1,\dots,n).
+\]
+\end{theoreme}
+Conséquences : $x_j^*>0\Rightarrow$ $j$-ième contrainte duale saturée ; $u_i^*>0\Rightarrow$ $i$-ième contrainte primale saturée ; et leurs contraposées.
+
+\subsection{Exercice corrigé}
+\[
+\min Z=4x_1+6x_2+13x_3\ \ \text{s.c.}\ \ x_1+3x_3\ge3,\ \ x_2+2x_3\ge2,\ \ x\ge0.
+\]
+Dual : $\max W=3u_1+2u_2$ s.c. $u_1\le4$, $u_2\le6$, $3u_1+2u_2\le13$, $u\ge0$.
+
+Tableau optimal du dual :
+\begin{center}
+\begin{tabular}{c|ccccc|c}
+\toprule
+Base & $u_1$ & $u_2$ & $e_1$ & $e_2$ & $e_3$ & $b$\\
+\midrule
+$u_1$ & 1 & 0 & 1 & 0 & 0 & 4\\
+$e_2$ & 0 & 0 & $3/2$ & 1 & $-1/2$ & $11/2$\\
+$u_2$ & 0 & 1 & $-3/2$ & 0 & $1/2$ & $1/2$\\
+\midrule
+$-W$ & 0 & 0 & 0 & 0 & $-1$ & $-13$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$u^*=(4,\frac12)$, $W^*=13$. Les coûts marginaux donnent $x^*=(0,0,1)$ et $Z^*=13$ ; les écarts complémentaires confirment : $x_2^*=0$, puis $x_1+3x_3=3$ et $2x_3=2$.
+Contraintes duales saturées : la 1\textsuperscript{re} et la 3\textsuperscript{e} ; non saturée : la 2\textsuperscript{e}.
+\begin{remarque}
+La variable hors base $e_1$ a un coefficient nul : le dual a une infinité de solutions optimales (le segment $3u_1+2u_2=13$, $\frac13\le u_1\le4$). $(4,\frac12)$ en est une extrémité.
+\end{remarque}
+
+\section{Analyse de sensibilité}
+\begin{definition}[Stabilité]
+La solution de base optimale est \emph{stable} si l'ensemble des variables de base ne change pas, même si leurs valeurs changent.
+\end{definition}
+
+\subsection{Variation d'un coefficient de l'objectif}
+$c_1=100+\Delta$. La ligne $-Z$ du tableau optimal devient
+\[
+\Big(0,\ 0,\ -\tfrac{200}{3}-\tfrac43\Delta,\ 0,\ -\tfrac{100}{3}+\tfrac13\Delta,\ 0\ \Big|\ -26000-40\Delta\Big).
+\]
+Optimalité : tous les coefficients $\le0$, soit $-50\le\Delta\le100$, donc $50\le c_1\le200$. La solution $(40,110)$ reste inchangée ; $Z^*=26000+40\Delta$.
+
+\subsection{Variation d'un second membre}
+$b_1=150+\Delta$. La colonne de $e_1$ donne les coefficients de $\Delta$ dans la colonne $b$ :
+\[
+x=40+\tfrac43\Delta,\quad e_2=60-\tfrac{14}{3}\Delta,\quad y=110-\tfrac13\Delta,\quad e_4=50-\tfrac43\Delta,\quad Z=26000+\tfrac{200}{3}\Delta.
+\]
+La base reste admissible si ces quatre variables sont $\ge0$ : $-30\le\Delta\le\frac{90}{7}$, soit $120\le b_1\le\frac{1140}{7}\approx162{,}86$.
+\begin{remarque}
+Cet intervalle est le \emph{domaine de validité} du coût marginal $\frac{200}{3}$ du terrain.
+\end{remarque}
+
+\end{document}

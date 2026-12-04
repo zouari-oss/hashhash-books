@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% Langue : babel-french s'il est installé, sinon repli sans erreur
+\IfFileExists{french.ldf}{%
+  \usepackage[french]{babel}%
+}{%
+  \usepackage[english]{babel}%
+  \addto\captionsenglish{\renewcommand{\contentsname}{Table des matières}%
+    \renewcommand{\proofname}{Preuve}}%
+}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\headheight}{14pt}
+\setlist{itemsep=1pt,topsep=2pt}
+\renewcommand{\arraystretch}{1.35}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Chapitre 2 -- Résolution graphique d'un programme linéaire}
+\fancyhead[R]{\small Programmation linéaire}
+\fancyfoot[C]{\small\thepage}
+\hypersetup{colorlinks=true,linkcolor=black}
+
+\usepackage{tikz}
+
+% ---------- Encadrés (même style que le chapitre 2) ----------
+\tcbset{defstyle/.style={colback=blue!4,colframe=blue!50!black,fonttitle=\bfseries,breakable,left=4pt,right=4pt,top=2pt,bottom=2pt}}
+\newtcolorbox{definition}[1][]{defstyle,title={Définition\ifx\relax#1\relax\else\ (#1)\fi}}
+\newtcolorbox{theoreme}[1][]{defstyle,colback=red!3,colframe=red!50!black,title={Théorème\ifx\relax#1\relax\else\ (#1)\fi}}
+\newtcolorbox{proposition}[1][]{defstyle,colback=red!3,colframe=red!50!black,title={Proposition\ifx\relax#1\relax\else\ (#1)\fi}}
+\newtcolorbox{exemple}{defstyle,colback=orange!5,colframe=orange!60!black,title={Exemple}}
+\newtcolorbox{remarque}{defstyle,colback=gray!8,colframe=gray!60,title={Remarque}}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Chapitre 2 : Résolution graphique d'un programme linéaire}\\[6pt]
+{\large Résumé de cours --- Module : Programmation linéaire}
+\end{center}
+\vspace{2pt}
+\tableofcontents
+\vspace{4pt}
+
+La méthode graphique s'applique aux PL à \textbf{deux variables} ; elle aide à comprendre la structure du problème.
+
+\section{Convexité et terminologie}
+\begin{definition}[Ensemble convexe]
+$E\neq\emptyset$ est \emph{convexe} ssi $\forall x,y\in E,\ \forall\lambda\in[0,1],\ \lambda x+(1-\lambda)y\in E$.
+\end{definition}
+\begin{theoreme}
+L'intersection (non vide) d'ensembles convexes est convexe. En particulier, chaque demi-plan est convexe.
+\end{theoreme}
+\begin{definition}[Solutions]
+\begin{itemize}
+  \item \emph{Réalisable (admissible)} : vérifie toutes les contraintes.
+  \item \emph{Optimale} : réalisable et optimise la fonction objectif.
+  \item \emph{Domaine réalisable} $D_R$ : ensemble des solutions réalisables.
+  \item \emph{Réalisable de base} : point extrême (sommet) de $D_R$.
+\end{itemize}
+\end{definition}
+
+\section{Principe de la méthode graphique}
+\begin{enumerate}
+  \item Tracer les droites limites (remplacer chaque inégalité par une égalité).
+  \item Identifier le bon demi-plan pour chaque contrainte.
+  \item $D_R$ est l'intersection de ces demi-plans : vide, borné ou non borné.
+  \item Chercher la solution optimale (énumération ou gradient).
+\end{enumerate}
+\begin{remarque}
+\textbf{Règle pratique :} tester un point de référence (en général l'origine, s'il n'est pas sur la droite). S'il vérifie la contrainte, on garde son demi-plan, sinon l'autre.
+\end{remarque}
+
+\subsection{Existence de solutions}
+\begin{itemize}
+  \item $D_R=\emptyset$ : pas de solution.
+  \item $D_R$ non vide et borné : au moins une solution optimale.
+  \item $D_R$ non borné : la solution peut être finie ou non, selon la direction d'optimisation.
+\end{itemize}
+\begin{remarque}
+Le cours énonce que, sur un domaine non borné, une maximisation n'a pas de solution finie et une minimisation en a une. C'est le cas usuel (coefficients positifs, domaine dans le premier quadrant), mais pas une règle générale : $\max(-x_1-x_2)$ sur $x\ge0$ admet un optimum, et $\min(-x_1)$ n'en a pas.
+\end{remarque}
+\begin{theoreme}[Sommet optimal]
+Si un PL (avec $x\ge0$) a une solution optimale, au moins un point extrême de $D_R$ l'atteint. Il suffit donc d'examiner les sommets.
+\end{theoreme}
+
+\section{Recherche de la solution optimale}
+\subsection{Méthode d'énumération}
+Identifier les sommets de $D_R$, calculer $Z$ en chacun, retenir la meilleure valeur (valable si l'optimum est fini).
+
+\subsection{Méthode du gradient}
+Tracer la droite $Z=k$ (souvent $k=0$), puis la translater parallèlement dans la direction de $\nabla Z=(c_1,c_2)^T$ pour maximiser (direction opposée pour minimiser). Le dernier contact avec $D_R$ (point ou arête) donne l'optimum.
+
+\begin{exemple}
+$\max Z=X_1+X_2$ s.c. $X_1+2X_2\le6$, $X_1\le4$, $X_2\le2$, $X\ge0$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \fill[blue!12] (0,0)--(4,0)--(4,1)--(2,2)--(0,2)--cycle;
+  \draw[->] (-0.3,0)--(6.8,0) node[right]{$X_1$};
+  \draw[->] (0,-0.3)--(0,3.5) node[above]{$X_2$};
+  \draw[thick] (0,3) node[left]{\small $X_1+2X_2=6$}--(6,0);
+  \draw[thick] (4,-0.2)--(4,3) node[above]{\small $X_1=4$};
+  \draw[thick] (-0.2,2)--(5,2) node[right]{\small $X_2=2$};
+  \draw[red,dashed] (2.4,2.6)--(5.2,-0.2) node[below]{\small $Z=5$};
+  \foreach \p/\a in {{(0,0)}/below left,{(4,0)}/below left,{(4,1)}/above right,{(2,2)}/above,{(0,2)}/above right}
+    \fill \p circle (1.7pt) node[\a]{\scriptsize $\p$};
+\end{tikzpicture}
+\end{center}
+$Z(4,0)=4$, $Z(4,1)=5$, $Z(2,2)=4$, $Z(0,2)=2$. \textbf{Optimum :} $(4,1)$, $Z^*=5$.
+\end{exemple}
+
+\subsection{Cas de minimisation}
+Même démarche, en cherchant la droite $Z=c$ de plus petit $c$ qui touche encore $D_R$.
+\begin{exemple}
+$\min Z=6X_1+9X_2$ s.c. $3X_1+2X_2\ge18$, $X_1+3X_2\ge12$, $X_1+X_2\ge8$, $X\ge0$.
+Sommets : $(0,9)\to81$ ; $(2,6)\to66$ ; $(6,2)\to54$ ; $(12,0)\to72$.
+\textbf{Optimum :} $x_1^*=6$, $x_2^*=2$, $Z^*=54$.
+\end{exemple}
+
+\section{Cas particuliers}
+\begin{center}
+\small
+\begin{tabular}{@{}p{2.8cm}p{6.7cm}p{6cm}@{}}
+\toprule
+\textbf{Cas} & \textbf{Exemple ($X_1,X_2\ge0$)} & \textbf{Conclusion}\\
+\midrule
+Non borné & $\max -2X_1+3X_2$ ; $X_1\le5$, $2X_1-3X_2\le6$ & $Z\to+\infty$ : pas de solution finie.\\
+Impossible & $\min 3X_1+2X_2$ ; $X_1+2X_2\le2$, $2X_1+4X_2\ge8$ & $D_R=\emptyset$.\\
+Solutions multiples & $\max X_1+3X_2$ ; $2X_1+6X_2\le30$, $X_1\le10$, $X_2\le4$ & Tout le segment $[(3,4),(10,\frac53)]$ est optimal, $Z^*=15$.\\
+Dégénérescence & $\max X_1+X_2$ ; $3X_1+2X_2\le40$, $X_1\le10$, $X_2\le5$ & Trois droites concourent à l'optimum $(10,5)$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Des solutions multiples apparaissent quand la droite objectif est parallèle à une arête optimale.
+
+\end{document}

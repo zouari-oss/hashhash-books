@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% Langue : babel-french s'il est installé, sinon repli sans erreur
+\IfFileExists{french.ldf}{%
+  \usepackage[french]{babel}%
+}{%
+  \usepackage[english]{babel}%
+  \addto\captionsenglish{\renewcommand{\contentsname}{Table des matières}%
+    \renewcommand{\proofname}{Preuve}}%
+}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\headheight}{14pt}
+\setlist{itemsep=1pt,topsep=2pt}
+\renewcommand{\arraystretch}{1.35}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Chapitre 3 -- Algorithme du simplexe}
+\fancyhead[R]{\small Programmation linéaire}
+\fancyfoot[C]{\small\thepage}
+\hypersetup{colorlinks=true,linkcolor=black}
+
+\usepackage{tikz}
+
+% ---------- Encadrés (même style que le chapitre 2) ----------
+\tcbset{defstyle/.style={colback=blue!4,colframe=blue!50!black,fonttitle=\bfseries,breakable,left=4pt,right=4pt,top=2pt,bottom=2pt}}
+\newtcolorbox{definition}[1][]{defstyle,title={Définition\ifx\relax#1\relax\else\ (#1)\fi}}
+\newtcolorbox{theoreme}[1][]{defstyle,colback=red!3,colframe=red!50!black,title={Théorème\ifx\relax#1\relax\else\ (#1)\fi}}
+\newtcolorbox{proposition}[1][]{defstyle,colback=red!3,colframe=red!50!black,title={Proposition\ifx\relax#1\relax\else\ (#1)\fi}}
+\newtcolorbox{exemple}{defstyle,colback=orange!5,colframe=orange!60!black,title={Exemple}}
+\newtcolorbox{remarque}{defstyle,colback=gray!8,colframe=gray!60,title={Remarque}}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Chapitre 3 : Algorithme du simplexe}\\[6pt]
+{\large Résumé de cours --- Module : Programmation linéaire}
+\end{center}
+\vspace{2pt}
+\tableofcontents
+\vspace{4pt}
+
+Introduit par G.~Dantzig (1947). Une solution optimale se trouve à un sommet du domaine réalisable ; au lieu de les énumérer tous, le simplexe passe d'un sommet à un sommet voisin au moins aussi bon.
+
+\section{Forme standard}
+Un PL \emph{canonique} ($\max C^TX$, $AX\le b$, $X\ge0$) devient \emph{standard} en transformant les inégalités en égalités avec des \emph{variables d'écart} $e_j\ge0$ (ressources non utilisées).
+\begin{itemize}
+  \item Contrainte $\le$ : on ajoute : $5x_1+2x_2\le3\ \to\ 5x_1+2x_2+e_1=3$.
+  \item Contrainte $\ge$ : on retranche : $5x_1+2x_2\ge3\ \to\ 5x_1+2x_2-e_1=3$.
+\end{itemize}
+
+\section{Variables de base et hors base}
+Pour un PL standard à $n$ variables (écarts compris) et $m$ contraintes, $n\ge m$ :
+\begin{definition}[Solution de base]
+On annule $n-m$ variables (\emph{hors base}, VHB) et on résout pour les $m$ restantes (\emph{variables de base}, VB). La solution est \emph{admissible} si toutes les variables sont $\ge0$.
+\end{definition}
+
+\section{Algorithme (maximisation)}
+Il suppose une solution de base initiale admissible : avec des contraintes $\le$ et $b\ge0$, les écarts forment cette base.
+\begin{enumerate}
+  \item Mettre le PL sous forme standard et dresser le premier tableau.
+  \item \textbf{Variable entrante} : plus grand coefficient positif de la ligne $-Z$.
+  \item \textbf{Variable sortante} : plus petit rapport $b_i/a_{ik}$ parmi les $a_{ik}>0$.
+  \item \textbf{Pivot} : intersection de la ligne sortante et de la colonne entrante.
+  \item Diviser la ligne pivot par le pivot.
+  \item Autres lignes (y compris $-Z$) : $\displaystyle L_i\leftarrow L_i-\frac{a_{ik}}{\text{pivot}}\,L_{\text{pivot}}$ (avec l'ancienne ligne pivot).
+  \item \textbf{Arrêt} quand tous les coefficients de la ligne $-Z$ sont $\le0$ ; sinon revenir à l'étape 2.
+\end{enumerate}
+
+\section{Exemple complet}
+\[
+\max Z=7x_1+9x_2+18x_3+17x_4\ \ \text{s.c.}\ \ \begin{cases}2x_1+4x_2+5x_3+7x_4\le42\\x_1+x_2+2x_3+2x_4\le17\\x_1+2x_2+3x_3+3x_4\le24\\x_i\ge0\end{cases}
+\]
+\newcommand{\entete}{\toprule Base & $x_1$ & $x_2$ & $x_3$ & $x_4$ & $e_1$ & $e_2$ & $e_3$ & $b$\\\midrule}
+
+\textbf{Tableau 0} --- $x_3$ entre ; rapports $42/5=8{,}4$, $17/2=8{,}5$, $24/3=8$ : $e_3$ sort (pivot $3$).
+\begin{center}
+\begin{tabular}{c|ccccccc|c}
+\entete
+$e_1$ & 2 & 4 & 5 & 7 & 1 & 0 & 0 & 42\\
+$e_2$ & 1 & 1 & 2 & 2 & 0 & 1 & 0 & 17\\
+$e_3$ & 1 & 2 & \fbox{3} & 3 & 0 & 0 & 1 & 24\\
+\midrule
+$-Z$ & 7 & 9 & 18 & 17 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Tableau 1} --- $x_1$ entre ; rapports $6$, $3$, $24$ : $e_2$ sort (pivot $1/3$).
+\begin{center}
+\begin{tabular}{c|ccccccc|c}
+\entete
+$e_1$ & $1/3$ & $2/3$ & 0 & 2 & 1 & 0 & $-5/3$ & 2\\
+$e_2$ & \fbox{$1/3$} & $-1/3$ & 0 & 0 & 0 & 1 & $-2/3$ & 1\\
+$x_3$ & $1/3$ & $2/3$ & 1 & 1 & 0 & 0 & $1/3$ & 8\\
+\midrule
+$-Z$ & 1 & $-3$ & 0 & $-1$ & 0 & 0 & $-6$ & $-144$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Tableau 2} --- optimal (ligne $-Z\le0$).
+\begin{center}
+\begin{tabular}{c|ccccccc|c}
+\entete
+$e_1$ & 0 & 1 & 0 & 2 & 1 & $-1$ & $-1$ & 1\\
+$x_1$ & 1 & $-1$ & 0 & 0 & 0 & 3 & $-2$ & 3\\
+$x_3$ & 0 & 1 & 1 & 1 & 0 & $-1$ & 1 & 7\\
+\midrule
+$-Z$ & 0 & $-2$ & 0 & $-1$ & 0 & $-3$ & $-4$ & $-147$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\[Z^*=147,\qquad x_1^*=3,\ x_2^*=0,\ x_3^*=7,\ x_4^*=0.\]
+
+\section{Cas particuliers}
+\subsection{PL non borné}
+Si la colonne entrante n'a aucun coefficient strictement positif (rapports infinis ou négatifs), il n'y a pas de variable sortante : la solution est non bornée. Exemple : $\max-2x_1+3x_2$ s.c. $x_1\le5$, $2x_1-3x_2\le6$, $x\ge0$.
+
+\subsection{Solutions multiples}
+Au tableau optimal, les coefficients de $-Z$ des variables de base sont nuls et ceux des variables hors base sont $\le0$. Si \textbf{une variable hors base a un coefficient nul}, on peut la faire entrer sans changer $Z$ : s'il en résulte un autre sommet, il y a une infinité de solutions optimales. Exemple : $\max x_1+3x_2$ s.c. $2x_1+6x_2\le30$, $x_1\le10$, $x_2\le4$, $x\ge0$.
+
+\subsection{Coefficients égaux dans la ligne $-Z$}
+Règle du cours : calculer le rapport minimal pour chaque candidate entrante, puis retenir le choix dont ce \textbf{rapport minimal est le plus grand}.
+\begin{exemple}
+$\max 12x_1+12x_2$ s.c. $x_1+x_2\le7$, $2x_1+x_2\le9$. Pour $x_1$ : $\min(7,\ 4{,}5)=4{,}5$ ($e_2$ sort). Pour $x_2$ : $\min(7,\ 9)=7$ ($e_1$ sort). On fait entrer $x_2$ et sortir $e_1$.
+\end{exemple}
+
+\subsection{Rapports techniques égaux}
+Pour chaque ligne candidate à la sortie, calculer la somme $S_i$ des coefficients techniques de la ligne (variables et écarts, sans $b$), puis retenir la ligne de plus grand $S_i/\text{pivot}$.
+\begin{exemple}
+$\max 8x_1+5x_2$ s.c. $x_1+x_2\le7$, $2x_1+x_2\le14$. Avec $x_1$ entrante, les deux rapports valent $7$. $S_1/1=3$ et $S_2/2=4/2=2$ : $e_1$ sort.
+\end{exemple}
+
+\end{document}

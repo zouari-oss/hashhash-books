@@ -1,0 +1,146 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% Langue : babel-french s'il est installé, sinon repli sans erreur
+\IfFileExists{french.ldf}{%
+  \usepackage[french]{babel}%
+}{%
+  \usepackage[english]{babel}%
+  \addto\captionsenglish{\renewcommand{\contentsname}{Table des matières}%
+    \renewcommand{\proofname}{Preuve}}%
+}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\headheight}{14pt}
+\setlist{itemsep=1pt,topsep=2pt}
+\renewcommand{\arraystretch}{1.35}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Chapitre 1 -- Modélisation d'un programme linéaire}
+\fancyhead[R]{\small Programmation linéaire}
+\fancyfoot[C]{\small\thepage}
+\hypersetup{colorlinks=true,linkcolor=black}
+
+\usepackage{tikz}
+
+% ---------- Encadrés (même style que le chapitre 2) ----------
+\tcbset{defstyle/.style={colback=blue!4,colframe=blue!50!black,fonttitle=\bfseries,breakable,left=4pt,right=4pt,top=2pt,bottom=2pt}}
+\newtcolorbox{definition}[1][]{defstyle,title={Définition\ifx\relax#1\relax\else\ (#1)\fi}}
+\newtcolorbox{theoreme}[1][]{defstyle,colback=red!3,colframe=red!50!black,title={Théorème\ifx\relax#1\relax\else\ (#1)\fi}}
+\newtcolorbox{proposition}[1][]{defstyle,colback=red!3,colframe=red!50!black,title={Proposition\ifx\relax#1\relax\else\ (#1)\fi}}
+\newtcolorbox{exemple}{defstyle,colback=orange!5,colframe=orange!60!black,title={Exemple}}
+\newtcolorbox{remarque}{defstyle,colback=gray!8,colframe=gray!60,title={Remarque}}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Chapitre 1 : Modélisation d'un programme linéaire}\\[6pt]
+{\large Résumé de cours --- Module : Programmation linéaire}
+\end{center}
+\vspace{2pt}
+\tableofcontents
+\vspace{4pt}
+
+\section{Introduction}
+La \emph{programmation linéaire} (PL) est un outil de résolution de problèmes d'optimisation. « Programmation » signifie planification ; « linéaire » indique que toutes les fonctions du modèle sont linéaires. Les premiers concepts sont dus à George B.~Dantzig (1947).
+
+\textbf{Domaines d'application :} planification de production, répartition des ressources, affectation du personnel, finance (investissements, portefeuille), agriculture, logistique et transport, ingénierie (énergie, télécommunications, robotique, IA).
+
+\textbf{Processus d'optimisation :} Problème $\xrightarrow{\text{modélisation}}$ Modèle $\xrightarrow{\text{résolution}}$ Solution $\xrightarrow{\text{interprétation}}$ Décision $\xrightarrow{\text{mise en œuvre}}$ Problème.
+
+\section{Formuler un programme linéaire}
+\begin{definition}[Les trois composantes]
+\begin{enumerate}
+  \item \textbf{Variables de décision} : ce que l'on peut contrôler (et leur nature).
+  \item \textbf{Fonction objectif} : fonction linéaire des variables, à maximiser ou minimiser.
+  \item \textbf{Contraintes} : équations ou inéquations linéaires ($\le$, $\ge$, $=$) décrivant les limites.
+\end{enumerate}
+\end{definition}
+
+\subsection{Nature d'un PL}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Variables de décision} & \textbf{PL}\\
+\midrule
+continues & continu\\
+entières & en nombres entiers\\
+binaires ($0$ ou $1$) & binaire\\
+de plusieurs natures & mixte\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Formulation générale}
+\[
+\max Z=\sum_{i=1}^{n}c_ix_i\quad\text{s.c.}\quad
+\begin{cases}\displaystyle\sum_{i=1}^{n}a_{ji}x_i\le b_j, & j=1,\dots,m\\ x_i\ge0, & i=1,\dots,n\end{cases}
+\qquad\Longleftrightarrow\qquad
+\begin{cases}\max Z=C^TX\\ AX\le b\\ X\ge0\end{cases}
+\]
+avec $c_i$, $b_j$, $a_{ji}$ des constantes données. Le critère peut être $\max$ ou $\min$.
+
+\section{Exemples de modélisation}
+\subsection{Le fleuriste}
+Stock : 50 lys, 80 roses, 80 jonquilles. Bouquet 1 : 10 lys, 10 roses, 20 jonquilles (4~€). Bouquet 2 : 10 lys, 20 roses, 10 jonquilles (5~€). Soit $x_i$ le nombre de bouquets de type $i$.
+\[
+\max Z=4x_1+5x_2\quad\text{s.c.}\quad\begin{cases}10x_1+10x_2\le50&\text{(lys)}\\10x_1+20x_2\le80&\text{(roses)}\\20x_1+10x_2\le80&\text{(jonquilles)}\\x_1,x_2\ge0\end{cases}
+\]
+
+\subsection{Mélange d'engrais (minimisation)}
+Il faut au moins 15 unités de potasse, 20 de nitrates, 30 de phosphates. Type 1 : $(3,1,3)$ à 120~€ ; type 2 : $(1,5,2)$ à 60~€.
+\[
+\min Z=120x_1+60x_2\quad\text{s.c.}\quad\begin{cases}3x_1+x_2\ge15\\x_1+5x_2\ge20\\3x_1+2x_2\ge30\\x_1,x_2\ge0\end{cases}
+\]
+
+\subsection{Allocation de terres agricoles}
+150 ha, 480 h de main d'œuvre, 440 m$^3$ d'eau. Tomates (par ha) : 1 h, 4 m$^3$, 100 DT, au plus 90 ha. Piments : 4 h, 2 m$^3$, 200 DT. $x,y$ : surfaces de tomates et de piments.
+\[
+\max Z=100x+200y\quad\text{s.c.}\quad\begin{cases}x+y\le150\\4x+2y\le440\\x+4y\le480\\x\le90\\x,y\ge0\end{cases}
+\]
+
+\subsection{Usine de meubles}
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Atelier} & M1 & M2 & \textbf{Temps libre}\\
+\midrule
+Sciage & 1 & 2 & 20\\
+Assemblage & 2 & 1 & 22\\
+Sablage & 1 & 1 & 12\\
+Profit (DT) & 300 & 200 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\[
+\max Z=300x+200y\quad\text{s.c.}\quad x+2y\le20,\ \ 2x+y\le22,\ \ x+y\le12,\ \ x,y\ge0.
+\]
+
+\subsection{Régime alimentaire (contraintes en proportion)}
+Au moins 400 g par jour, au moins 30\,\% de protéines, au plus 5\,\% de fibres. Maïs : $0{,}09$ g de protéines et $0{,}02$ g de fibres par gramme, 1{,}5~€/kg. Fèves : $0{,}60$ et $0{,}06$, 4{,}5~€/kg. $x,y$ en grammes.
+\[
+\min Z=(1{,}5x+4{,}5y)\times10^{-3}\quad\text{s.c.}\quad\begin{cases}x+y\ge400\\0{,}09x+0{,}6y\ge0{,}3(x+y)\\0{,}02x+0{,}06y\le0{,}05(x+y)\\x,y\ge0\end{cases}
+\]
+
+\subsection{Choix d'implantations (PL binaire)}
+Cinq usines possibles, budget de 32 (milliers de \$). $X_i=1$ si l'usine de la région $i$ est construite, $0$ sinon.
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Région} & 1 & 2 & 3 & 4 & 5\\
+\midrule
+Ventes & 80 & 60 & 20 & 16 & 18\\
+Dépenses & 16 & 16 & 10 & 8 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+\[
+\max Z=80X_1+60X_2+20X_3+16X_4+18X_5\quad\text{s.c.}\quad\begin{cases}16X_1+16X_2+10X_3+8X_4+6X_5\le32\\X_i\in\{0,1\}\end{cases}
+\]
+
+\end{document}
