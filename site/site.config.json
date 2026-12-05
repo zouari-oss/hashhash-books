@@ -19,7 +19,8 @@
     "uml": "UML",
     "programming-language-theory": "Programming Language Theory",
     "business-intelligence": "Business Intelligence",
-    "devops": "DevOps"
+    "devops": "DevOps",
+    "big-data": "Big Data"
   },
   "assetExtensions": [
     "png",
@@ -124,6 +125,7 @@
   "topicIcons": {
     "ai": "brain",
     "arduino": "circuitry",
+    "big-data": "database",
     "business-intelligence": "chart-bar",
     "c": "file-c",
     "cloud": "cloud",
