@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% Langue : babel-french s'il est installé, sinon repli sans erreur
+\IfFileExists{french.ldf}{%
+  \usepackage[french]{babel}%
+}{%
+  \usepackage[english]{babel}%
+  \addto\captionsenglish{\renewcommand{\contentsname}{Table des matières}}%
+}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\headheight}{14pt}
+\setlist{itemsep=1pt,topsep=2pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Chapitre 3 -- Vecteurs aléatoires réels}
+\fancyhead[R]{\small 4ème DAS \& FinTech}
+\fancyfoot[C]{\small\thepage}
+\hypersetup{colorlinks=true,linkcolor=black}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\V}{\mathbb{V}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\loi}{\overset{\mathcal L}{=}}
+
+\tcbset{defstyle/.style={colback=blue!4,colframe=blue!50!black,fonttitle=\bfseries,breakable,left=4pt,right=4pt,top=2pt,bottom=2pt}}
+\newtcolorbox{defn}[1]{defstyle,title={Définition #1}}
+\newtcolorbox{thm}[1]{defstyle,colback=red!3,colframe=red!50!black,title={#1}}
+\newtcolorbox{rem}{defstyle,colback=gray!8,colframe=gray!60,title={Remarque}}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Chapitre 3 : Vecteurs aléatoires réels}\\[6pt]
+{\large Résumé de cours --- 4ème année DAS \& FINTECH (A.U. 2026-2027)}
+\end{center}
+\vspace{2pt}
+\tableofcontents
+\vspace{4pt}
+
+\section{Introduction}
+En IA, finance, etc., on observe \textbf{plusieurs grandeurs aléatoires simultanément}, liées entre elles (ex. reconnaissance d'émotion : intensité $X_1$, contraste $X_2$, forme $X_3$, émotion $Y$).
+
+\section{Notions de base}
+\begin{defn}{(vecteur aléatoire)}
+Une application $X=(X_1,\dots,X_d):(\Omega,\mathcal A)\to(\R^d,\mathcal B(\R^d))$, $d\ge1$, dont chaque composante $X_i$ est une v.a. réelle.
+\end{defn}
+
+\subsection{Loi conjointe, lois marginales, fonction de répartition}
+\begin{itemize}
+\item \textbf{Loi conjointe} : $\P_X(B)=\P(X^{-1}(B))$, $B\in\mathcal B(\R^d)$. \textbf{Lois marginales} : les lois $\P_{X_i}$ des composantes.
+\item \textbf{F.d.r. conjointe} : $F_X(x_1,\dots,x_d)=\P(X_1\le x_1,\dots,X_d\le x_d)$.
+\item \textbf{F.d.r. marginale} : $F_{X_i}(x_i)=F_X(+\infty,\dots,x_i,\dots,+\infty)$.
+\end{itemize}
+
+\begin{thm}{Propriétés de $F_X$}
+\begin{enumerate}[label=\arabic*.]
+\item croissante et continue à droite par rapport à chaque variable ;
+\item $F_X\to0$ quand un $x_i\to-\infty$ ; $F_X\to1$ quand tous les $x_i\to+\infty$ ;
+\item si $\P(X=x)>0$, alors $F_X$ est discontinue en $x$.
+\end{enumerate}
+\end{thm}
+
+\begin{rem}
+Les lois marginales \textbf{ne suffisent pas} à déterminer la loi conjointe. Ex. : deux dés indépendants $X,Y$ : $X\loi Y$, mais $(X,Y)\not\loi(X,X)$ car $\P(X=5,Y=6)=\frac1{36}$ et $\P(X=5,X=6)=0$.
+\end{rem}
+
+\subsection{Espérance et matrice de covariance}
+\begin{defn}{(moments)}
+\[ \E(X)=\big(\E(X_1),\dots,\E(X_d)\big)^t,\qquad cov(X,Y)=\E(XY)-\E(X)\E(Y) \ \text{ (v.a. réelles)} \]
+\[ \Sigma_X=\big(cov(X_i,X_j)\big)_{1\le i,j\le d}=\E(XX^t)-\E(X)\E(X)^t,\quad\text{diagonale : }\V(X_i). \]
+$X,Y$ sont \textbf{non corrélées} si $cov(X,Y)=0$.
+\end{defn}
+
+\begin{thm}{Propriétés}
+\begin{itemize}
+\item $cov(aX+b,cY+d)=ac\,cov(X,Y)$ ; $cov(X,Y)=cov(Y,X)$ ; $cov(X+Y,Z)=cov(X,Z)+cov(Y,Z)$.
+\item $\V\big(\sum_{i=1}^dX_i\big)=\sum_{i=1}^d\V(X_i)+2\sum_{i<j}cov(X_i,X_j)$.
+\item $\Sigma_{\alpha X}=\alpha^2\Sigma_X$ ; $\Sigma_{X+u}=\Sigma_X$ ; $\Sigma_X$ est symétrique et semi-définie positive.
+\item Si $Y=AX$ avec $A\in\mathcal M_{q\times d}$ : $\Sigma_Y=A\,\Sigma_X A^t$.
+\end{itemize}
+\end{thm}
+
+\subsection{Indépendance}
+\begin{defn}{(indépendance)}
+$X_1,\dots,X_d$ sont indépendantes si, pour tous boréliens $I_1,\dots,I_d$,
+\[ \P(X_1\in I_1,\dots,X_d\in I_d)=\prod_{i=1}^d\P(X_i\in I_i)\iff \P_X=\P_{X_1}\otimes\cdots\otimes\P_{X_d}\iff F_X(x)=\prod_{i=1}^dF_{X_i}(x_i). \]
+\end{defn}
+
+\begin{thm}{Conséquences de l'indépendance}
+\begin{itemize}
+\item $cov(X_i,X_j)=0$ pour $i\ne j$ : $\Sigma_X$ est diagonale.
+\item $\E\big(\prod X_i\big)=\prod\E(X_i)$ (v.a. intégrables) ; $\V\big(\sum X_i\big)=\sum\V(X_i)$.
+\item La réciproque est \textbf{fausse} : non corrélées $\not\Rightarrow$ indépendantes.
+\end{itemize}
+\end{thm}
+
+\section{Vecteur aléatoire discret}
+$X$ est discret ssi chaque composante est discrète.
+\begin{thm}{Lois et indépendance (cas discret)}
+\begin{itemize}
+\item Loi conjointe : les $\P(X=k)$, $k\in X(\Omega)$, avec $\sum_k\P(X=k)=1$.
+\item Marginale : $\P(X_1=y)=\sum_{k_2}\cdots\sum_{k_d}\P(X_1=y,X_2=k_2,\dots,X_d=k_d)$.
+\item F.d.r. : $F_X(x)=\sum_{k_1\le x_1}\cdots\sum_{k_d\le x_d}\P(X=k)$.
+\item Indépendance : $\P(X=k)=\prod_i\P(X_i=k_i)$ pour \textbf{tout} $k$.
+\end{itemize}
+\end{thm}
+
+Pour un couple : $\Sigma_{X,Y}=\begin{pmatrix}\V(X)&cov(X,Y)\\cov(X,Y)&\V(Y)\end{pmatrix}$, avec $\E(XY)=\sum_i\sum_j ij\,\P(X=i,Y=j)$.
+
+\subsection{Application : tableau de loi conjointe}
+\begin{center}
+\begin{tabular}{@{}c|ccc|c@{}}
+\toprule
+$X\backslash Y$ & $-1$ & $1$ & $2$ & loi de $X$\\
+\midrule
+$-2$ & $0{,}2$ & $0{,}2$ & $\alpha$ & $0{,}45$\\
+$0$ & $0{,}1$ & $0{,}1$ & $0{,}05$ & $0{,}25$\\
+$1$ & $0{,}2$ & $0$ & $0{,}1$ & $0{,}30$\\
+\midrule
+loi de $Y$ & $0{,}5$ & $0{,}3$ & $0{,}2$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Somme $=1\Rightarrow\alpha=0{,}05$. On somme les lignes et colonnes pour les marginales. $F_{X,Y}(0{,}5;1{,}2)=0{,}2+0{,}2+0{,}1+0{,}1=0{,}6$.
+
+\subsection{Exercice 1 : nombre de filles}
+$N\sim\mathcal P(\lambda)$ enfants, chaque enfant est une fille avec probabilité $p$ ($q=1-p$), indépendamment ; $X$ = filles, $Y$ = garçons.
+\begin{itemize}
+\item $X\,|\,N=n\sim\mathcal B(n,p)$, d'où pour $0\le k\le n$ (nulle sinon) :
+$\P(N=n,X=k)=e^{-\lambda}\dfrac{\lambda^n p^kq^{n-k}}{k!\,(n-k)!}$.
+\item En sommant sur $n\ge k$ : $\P(X=k)=e^{-\lambda p}\dfrac{(\lambda p)^k}{k!}$, donc $X\sim\mathcal P(\lambda p)$ ; de même $Y\sim\mathcal P(\lambda q)$.
+\item Si $p=\frac12$ : $F_{N,X}(2,1)=e^{-\lambda}\big(1+\lambda+\frac38\lambda^2\big)$.
+\end{itemize}
+
+\subsection{Exercice 2 : décorrélation sans indépendance}
+$\P(X{=}1,Y{=}0)=\alpha$, $\P(1,1)=\P(2,0)=3\alpha$, $\P(2,1)=9\alpha$.
+\begin{itemize}
+\item $16\alpha=1$ ; $\P(X=1)=\P(Y=0)=\frac14$, $\P(X=2)=\P(Y=1)=\frac34$.
+\item La loi conjointe est le produit des marginales : $X,Y$ indépendantes, $\Sigma_{X,Y}=\frac3{16}I_2$.
+\item Pour $U=X+Y$, $V=X-Y$ :
+\end{itemize}
+\begin{center}
+\begin{tabular}{@{}c|ccc@{}}
+\toprule
+$U\backslash V$ & $0$ & $1$ & $2$\\
+\midrule
+$1$ & $0$ & $1/16$ & $0$\\
+$2$ & $3/16$ & $0$ & $3/16$\\
+$3$ & $0$ & $9/16$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$F_{U,V}(2,\frac32)=\frac14$. $\P(U{=}1,V{=}0)=0\ne\P(U{=}1)\P(V{=}0)$ : \textbf{dépendantes}. Pourtant $\E(U)=\E(UV)=\frac52$, $\E(V)=1$, donc $cov(U,V)=0$.
+
+\section{Vecteur aléatoire continu}
+\begin{defn}{(densité conjointe)}
+$X$ est à densité s'il existe $f_X\ge0$ mesurable avec $\int_{\R^d}f_X=1$ et $\P(X\in B)=\int_Bf_X(x)\,dx$.
+\end{defn}
+
+\begin{thm}{Propriétés}
+\begin{itemize}
+\item $F_X(x)=\int_{-\infty}^{x_1}\cdots\int_{-\infty}^{x_d}f_X(y)\,dy$ ; \quad $f_X=\dfrac{\partial^dF_X}{\partial x_1\cdots\partial x_d}$ (aux points de continuité de $f_X$).
+\item Densité marginale : $f_{X_i}(u)=\int_{\R^{d-1}}f_X(x_1,\dots,u,\dots,x_d)\prod_{j\ne i}dx_j$.
+\item Couple : $f_X(x)=\int_\R f_{X,Y}(x,y)\,dy$, \ $f_Y(y)=\int_\R f_{X,Y}(x,y)\,dx$.
+\item Indépendance ssi $f_X(x)=\prod_if_{X_i}(x_i)$ (presque partout).
+\end{itemize}
+\end{thm}
+
+\textbf{Exemples.}
+\begin{itemize}
+\item $f(x,y)=\frac1{2\pi}e^{-(x^2+y^2)/2}$ : $X,Y\sim\mathcal N(0,1)$ (indépendantes).
+\item $f(x,y)=e^{-(x+y)}1_{\R_+}(x)1_{\R_+}(y)$ : $X,Y\sim\mathcal E(1)$, indépendantes.
+\end{itemize}
+
+\subsection{Loi de la somme de deux composantes}
+\begin{thm}{Convolution}
+Pour $S=X+Y$ : $\displaystyle f_S(z)=\int_{\R}f_{X,Y}(x,z-x)\,dx$.
+
+Si $X$ et $Y$ sont indépendantes : $\displaystyle f_S(z)=\int_{\R}f_X(x)\,f_Y(z-x)\,dx$.
+\end{thm}
+
+\textbf{Application.} $f_{X,Y}(x,y)=\lambda^2e^{-\lambda(x+y)}$ ($x,y\ge0$) : $X,Y\sim\mathcal E(\lambda)$ indépendantes et, pour $z\ge0$,
+\[ f_S(z)=\int_0^z\lambda e^{-\lambda x}\,\lambda e^{-\lambda(z-x)}\,dx=\lambda^2ze^{-\lambda z}\quad\Rightarrow\quad S\sim\Gamma(2,\lambda). \]
+
+\subsection{Formule de changement de variable}
+\begin{defn}{($C^1$-difféomorphisme)}
+$g:U\to V$ (ouverts de $\R^d$) bijective, avec $g$ et $g^{-1}$ de classe $C^1$.
+\end{defn}
+
+\begin{thm}{Théorème}
+Si $X$ a pour densité $f_X$ (portée par $U$), alors $Y=g(X)$ a pour densité
+\[ f_Y(y)=f_X\big(g^{-1}(y)\big)\,\big|\det J_{g^{-1}}(y)\big|\,1_V(y),\qquad J_{g^{-1}}(y)=\Big(\frac{\partial g^{-1}_j}{\partial y_k}(y)\Big)_{j,k}. \]
+\end{thm}
+
+\textbf{Méthode.} (1) définir $g$, $U$, $V$ ; (2) inverser ; (3) calculer le jacobien de $g^{-1}$ ; (4) appliquer la formule en valeur absolue.
+
+\textbf{Exemple.} $(X,Y)$ gaussien centré réduit, $U=\frac{X+Y}{\sqrt2}$, $V=\frac{X-Y}{\sqrt2}$. Alors $x=\frac{u+v}{\sqrt2}$, $y=\frac{u-v}{\sqrt2}$, $\det J_{g^{-1}}=-1$, et
+\[ f_{U,V}(u,v)=\frac1{2\pi}e^{-(u^2+v^2)/2} \]
+donc $U,V$ sont indépendantes et de loi $\mathcal N(0,1)$.
+
+\section{Formulaire de synthèse}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}p{3.4cm}p{5.4cm}p{5.8cm}@{}}
+\toprule
+\textbf{Notion} & \textbf{Discret} & \textbf{Continu}\\
+\midrule
+Normalisation & $\sum_{i,j}p_{ij}=1$ & $\iint f=1$\\
+Marginale de $X$ & $\sum_jp_{ij}$ & $\int f(x,y)\,dy$\\
+F.d.r. & $\sum_{i\le x}\sum_{j\le y}p_{ij}$ & $\int_{-\infty}^x\int_{-\infty}^yf$\\
+Indépendance & $p_{ij}=p_{i\cdot}\,p_{\cdot j}$ & $f=f_X\,f_Y$\\
+$\E(XY)$ & $\sum_{i,j}ij\,p_{ij}$ & $\iint xy\,f(x,y)\,dx\,dy$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
