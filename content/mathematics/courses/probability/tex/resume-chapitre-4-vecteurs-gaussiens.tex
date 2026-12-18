@@ -1,0 +1,238 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% Langue : babel-french s'il est installé, sinon repli sans erreur
+\IfFileExists{french.ldf}{%
+  \usepackage[french]{babel}%
+}{%
+  \usepackage[english]{babel}%
+  \addto\captionsenglish{\renewcommand{\contentsname}{Table des matières}%
+    \renewcommand{\proofname}{Preuve}}%
+}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\headheight}{14pt}
+\setlist{itemsep=1pt,topsep=2pt}
+\renewcommand{\arraystretch}{1.35}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Chapitre 4 -- Vecteurs gaussiens}
+\fancyhead[R]{\small 4ème DS \& INFINI}
+\fancyfoot[C]{\small\thepage}
+\hypersetup{colorlinks=true,linkcolor=black}
+
+% ---------- Raccourcis ----------
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\V}{\mathbb{V}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+% ---------- Encadrés (même style que les autres chapitres) ----------
+\tcbset{defstyle/.style={colback=blue!4,colframe=blue!50!black,fonttitle=\bfseries,breakable,left=4pt,right=4pt,top=2pt,bottom=2pt}}
+\newtcolorbox{definition}[1][]{defstyle,title={Définition\ifx\relax#1\relax\else\ (#1)\fi}}
+\newtcolorbox{theoreme}[1][]{defstyle,colback=red!3,colframe=red!50!black,title={Théorème\ifx\relax#1\relax\else\ (#1)\fi}}
+\newtcolorbox{proposition}[1][]{defstyle,colback=red!3,colframe=red!50!black,title={Proposition\ifx\relax#1\relax\else\ (#1)\fi}}
+\newtcolorbox{exemple}{defstyle,colback=orange!5,colframe=orange!60!black,title={Exemple}}
+\newtcolorbox{remarque}{defstyle,colback=gray!8,colframe=gray!60,title={Remarque}}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Chapitre 4 : Vecteurs gaussiens}\\[6pt]
+{\large Résumé de cours --- 4ème année DS \& INFINI (A.U. 2025-2026)}
+\end{center}
+\vspace{2pt}
+\tableofcontents
+\vspace{4pt}
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+
+Un \emph{vecteur gaussien} est un cas particulier de vecteur aléatoire. Cette notion intervient dans de nombreuses disciplines :
+\begin{itemize}
+  \item modèles statistiques d'estimation (régression simple et multiple) ;
+  \item étude des séries chronologiques ;
+  \item analyse de données ;
+  \item intelligence artificielle (réseaux de neurones).
+\end{itemize}
+
+%=====================================================================
+\section{Définition et propriétés}
+%=====================================================================
+
+\begin{definition}[Vecteur gaussien]
+Soit $X=(X_1,\dots,X_d)$, $d\ge1$, un vecteur aléatoire. On dit que $X$ est un \emph{vecteur gaussien} si, pour tout $a=(a_1,\dots,a_d)\in\R^d$, la v.a. réelle
+\[
+Y=a^tX=\sum_{i=1}^{d}a_iX_i
+\]
+est gaussienne, i.e.\ $Y\sim\mathcal{N}(m,\sigma^2)$ avec $(m,\sigma^2)\in\R\times\R_+$.
+\end{definition}
+
+Autrement dit, \textbf{toute combinaison linéaire} de $X_1,\dots,X_d$ est une v.a.\ gaussienne.
+
+\begin{exemple}
+Si $X\sim\mathcal{N}(0,1)$ et $Y=2X$ (p.s.), alors $V=(X,Y)$ est un vecteur gaussien : toute combinaison $a_1X+a_2Y=(a_1+2a_2)X$ est gaussienne.
+\end{exemple}
+
+\begin{proposition}[Conséquence]
+Si $X=(X_1,\dots,X_d)$ est un vecteur gaussien, alors chaque composante $X_i$, $1\le i\le d$, est une v.a.\ gaussienne.
+\end{proposition}
+
+\begin{remarque}
+La \textbf{réciproque est fausse} : des composantes $X_1,\dots,X_d$ gaussiennes n'impliquent pas que le vecteur $X=(X_1,\dots,X_d)$ soit gaussien.
+\end{remarque}
+
+%=====================================================================
+\section{Moments d'un vecteur gaussien}
+%=====================================================================
+
+\subsection{Espérance et matrice de covariance}
+
+\begin{definition}[Vecteur espérance]
+Si les $X_i$ admettent des moments d'ordre 1, l'\emph{espérance} de $X$ est le vecteur de $\R^d$
+\[
+m=(m_1,\dots,m_d),\qquad m_i=\E(X_i),\ 1\le i\le d.
+\]
+\end{definition}
+
+\begin{definition}[Matrice de covariance]
+Si les $X_i$ admettent des moments d'ordre 2, la \emph{matrice de covariance} de $X$ est
+\[
+\Sigma=(\Sigma_{ij})_{1\le i,j\le d},\qquad \Sigma_{ij}=\Cov(X_i,X_j).
+\]
+\end{definition}
+
+La loi d'un vecteur gaussien est \textbf{caractérisée} par son vecteur espérance $m$ et sa matrice de covariance $\Sigma$. Par analogie avec les v.a.\ réelles, on note
+\[
+X\sim\mathcal{N}_d(m,\Sigma),\qquad d\ge1.
+\]
+
+\subsection{Construction d'un vecteur gaussien}
+
+\begin{definition}[Vecteur gaussien standard]
+Un vecteur gaussien $X$ est \emph{standard} si son espérance est le vecteur nul et si sa matrice de covariance est $\Sigma=I_d$, c'est-à-dire si ses composantes sont centrées, réduites et non corrélées. On note
+\[
+X\sim\mathcal{N}_d(0,I_d),
+\]
+où $I_d$ désigne la matrice identité d'ordre $d$.
+\end{definition}
+
+\begin{proposition}[Transformation affine]
+Soit $Z\sim\mathcal{N}_n(m,\Sigma)$, $A\in\mathcal{M}_{d\times n}(\R)$ et $b\in\R^d$. Alors $X=AZ+b$ est un vecteur gaussien et
+\[
+X\sim\mathcal{N}_d\big(Am+b,\ A\,\Sigma\,A^t\big).
+\]
+\emph{Cas particulier} : si $Z\sim\mathcal{N}_d(0,I_d)$, $A\in\mathcal{M}_d(\R)$ et $b\in\R^d$, alors $X\sim\mathcal{N}_d(b,AA^t)$.
+\end{proposition}
+
+\subsection{Fonction caractéristique}
+
+\begin{definition}[Fonction caractéristique]
+Soit $X=(X_1,\dots,X_d)$ un vecteur aléatoire quelconque. Sa \emph{fonction caractéristique} est
+\[
+\phi_X(u)=\E\big[e^{iu^tX}\big]=\E\big[e^{i(u_1X_1+\cdots+u_dX_d)}\big],\qquad\forall u=(u_1,\dots,u_d)\in\R^d.
+\]
+\end{definition}
+
+\begin{proposition}[Fonction caractéristique d'un vecteur gaussien]
+Si $X\sim\mathcal{N}_d(m,\Sigma)$, alors
+\[
+\phi_X(u)=e^{iu^tm}\,e^{-\frac12u^t\Sigma u},\qquad\forall u\in\R^d.
+\]
+\end{proposition}
+
+\subsection{Densité}
+
+\begin{theoreme}[Densité d'un vecteur gaussien]
+Soit $X\sim\mathcal{N}_d(m,\Sigma)$. Alors $X$ admet une densité $f_X$ \textbf{si et seulement si} la matrice $\Sigma$ est inversible. Dans ce cas,
+\[
+f_X(x)=\Big(\frac{1}{\sqrt{2\pi}}\Big)^{d}\frac{1}{\sqrt{\det(\Sigma)}}\,
+\exp\!\Big(-\frac12(x-m)^t\,\Sigma^{-1}(x-m)\Big),\qquad\forall x\in\R^d.
+\]
+\end{theoreme}
+
+\begin{remarque}
+Pour $d=1$, on retrouve la densité de la loi $\mathcal{N}(m,\sigma^2)$. Si $\det(\Sigma)=0$, le vecteur est gaussien \emph{sans densité} : c'est le cas de $(X,2X)$, de matrice de covariance $\begin{pmatrix}1&2\\2&4\end{pmatrix}$.
+\end{remarque}
+
+%=====================================================================
+\section{Indépendance d'un vecteur gaussien}
+%=====================================================================
+
+\begin{definition}[Indépendance mutuelle]
+Soit $X_1,\dots,X_d$ des v.a.\ réelles définies sur le même espace de probabilité $(\Omega,\A,\P)$. Elles sont \emph{mutuellement indépendantes} ssi, pour tout $1\le j\le d$ et tous intervalles $I_1,\dots,I_j$ de $\R$,
+\[
+\P(X_1\in I_1,\dots,X_j\in I_j)=\P(X_1\in I_1)\times\cdots\times\P(X_j\in I_j).
+\]
+\end{definition}
+
+Des v.a.\ mutuellement indépendantes sont deux à deux indépendantes ; \textbf{la réciproque est fausse} en général.
+
+\begin{exemple}
+On lance deux fois une pièce équilibrée. Soit $X_1$ : « les deux résultats sont différents », $X_2$ : « Face au premier lancer », $X_3$ : « Pile au second lancer ». Les v.a.\ $X_1,X_2,X_3$ sont indépendantes deux à deux, mais pas mutuellement (si $X_2=X_3=1$, alors $X_1=1$).
+\end{exemple}
+
+\begin{proposition}[Indépendance mutuelle et deux à deux]
+Soit $X=(X_1,\dots,X_d)$ un vecteur gaussien de $\R^d$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}
+  \item les composantes $X_1,\dots,X_d$ sont mutuellement indépendantes ;
+  \item les composantes $X_1,\dots,X_d$ sont deux à deux indépendantes.
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[Indépendance et covariance]
+Soit $X=(X_1,\dots,X_d)$ un vecteur gaussien de $\R^d$. Les assertions suivantes sont équivalentes :
+\begin{enumerate}
+  \item les v.a.\ $X_1,\dots,X_d$ sont indépendantes ;
+  \item les composantes $X_1,\dots,X_d$ sont non corrélées ;
+  \item la matrice de covariance $\Sigma$ de $X$ est diagonale.
+\end{enumerate}
+\end{proposition}
+
+\begin{remarque}
+Pour deux v.a.\ réelles quelconques : $X,Y$ indépendantes $\Rightarrow\Cov(X,Y)=0$. La réciproque est fausse, \textbf{sauf si $(X,Y)$ forme un vecteur gaussien}. Il ne suffit pas que $X$ et $Y$ soient chacune gaussiennes.
+\end{remarque}
+
+\begin{proposition}[Critère par la fonction caractéristique]
+Soit $X=(X_1,\dots,X_d)$ un vecteur gaussien de $\R^d$. Les v.a.\ $X_1,\dots,X_d$ sont indépendantes ssi
+\[
+\phi_X(u)=\phi_{X_1}(u_1)\times\cdots\times\phi_{X_d}(u_d),\qquad\forall u=(u_1,\dots,u_d)\in\R^d.
+\]
+\end{proposition}
+
+%=====================================================================
+\section{Formulaire de synthèse}
+%=====================================================================
+
+\begin{center}
+\begin{tabular}{@{}p{4.2cm}p{10.4cm}@{}}
+\toprule
+\textbf{Notion} & \textbf{Résultat}\\
+\midrule
+Vecteur gaussien & toute combinaison linéaire $a^tX$ est gaussienne\\
+Loi & $X\sim\mathcal{N}_d(m,\Sigma)$, caractérisée par $(m,\Sigma)$\\
+Composantes & $X$ gaussien $\Rightarrow$ chaque $X_i$ gaussienne (réciproque fausse)\\
+Standard & $m=0$ et $\Sigma=I_d$\\
+Transformation affine & $AZ+b\sim\mathcal{N}_d(Am+b,\ A\Sigma A^t)$\\
+Fonction caractéristique & $\phi_X(u)=\exp\!\big(iu^tm-\tfrac12u^t\Sigma u\big)$\\
+Densité & existe ssi $\det\Sigma\neq0$ ; $f_X(x)=\dfrac{e^{-\frac12(x-m)^t\Sigma^{-1}(x-m)}}{(2\pi)^{d/2}\sqrt{\det\Sigma}}$\\
+Indépendance & indépendantes $\iff$ non corrélées $\iff$ $\Sigma$ diagonale\\
+Mutuelle / deux à deux & équivalentes pour un vecteur gaussien\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Outils clés à retenir :} un vecteur gaussien est entièrement déterminé par $(m,\Sigma)$ ; l'image affine d'un vecteur gaussien est gaussienne ; densité $\iff\Sigma$ inversible ; pour un vecteur gaussien, non corrélation $\iff$ indépendance (ce qui est faux en général).
+
+\noindent\textbf{Référence :} J.~Jacod et P.~Protter, \emph{Probability Essentials}, Springer, 2000.
+
+\end{document}
