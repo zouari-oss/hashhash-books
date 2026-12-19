@@ -1,6 +1,6 @@
 [![Contributors](https://img.shields.io/badge/CONTRIBUTORS-01-blue?style=plastic)](https://github.com/zouari-oss/hashhash-books/graphs/contributors)
 [![Forks](https://img.shields.io/badge/FORKS-01-blue?style=plastic)](https://github.com/zouari-oss/hashhash-books/network/members)
-[![Stargazers](https://img.shields.io/badge/STARS-04-blue?style=plastic)](https://github.com/zouari-oss/hashhash-books/stargazers)
+[![Stargazers](https://img.shields.io/badge/STARS-05-blue?style=plastic)](https://github.com/zouari-oss/hashhash-books/stargazers)
 [![Issues](https://img.shields.io/badge/ISSUES-00-blue?style=plastic)](https://github.com/zouari-oss/hashhash-books/issues)
 [![GPL3.0 License](https://img.shields.io/badge/LICENSE-GPL3.0-blue?style=plastic)](LICENSE)
 [![Linkedin](https://img.shields.io/badge/Linkedin-7.2k-blue?style=plastic)](https://www.linkedin.com/in/zouari-omar)
