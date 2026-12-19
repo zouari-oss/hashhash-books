@@ -21,6 +21,12 @@
 
 - [Deploy Prometheus and Grafana on Kubernetes using Helm](https://medium.com/@gayatripawar401/deploy-prometheus-and-grafana-on-kubernetes-using-helm-5aa9d4fbae66)
 
+## Videos
+
+- [What Is SonarQube? Static Code Analysis Tool Explained in 60 Seconds](https://www.youtube.com/watch?v=xeTwG9XFFTE)
+- [What is SonarQube Cloud (formerly SonarCloud)? | Automated code review and quality gates explained](https://www.youtube.com/watch?v=3R2stYMh-fk)
+- [How to Integrate SonarQube With Jenkins](https://www.youtube.com/watch?v=KsTMy0920go)
+
 ## Other
 
 - [Docker](../docker/links.md)
