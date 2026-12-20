@@ -21,7 +21,7 @@
     "vitepress": "^1.6.4"
   },
   "dependencies": {
-    "mermaid": "^12.4.1",
+    "mermaid": "^13.0.0",
     "pdfjs-dist": "^6.5.438"
   },
   "allowScripts": {
