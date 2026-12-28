@@ -10,7 +10,7 @@
 
 <!--toc:end-->
 
-![Mountain Car GIF](../res/gif/mountain-car.gif)
+![Mountain Car GIF](../assets/gif/mountain-car.gif)
 
 This environment is part of the Classic Control environments which contains general information about the environment.
 
