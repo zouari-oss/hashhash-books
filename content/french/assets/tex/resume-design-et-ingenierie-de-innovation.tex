@@ -1,0 +1,518 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% Langue : babel-french s'il est installé, sinon repli sans erreur
+\IfFileExists{french.ldf}{%
+  \usepackage[french]{babel}%
+}{%
+  \usepackage[english]{babel}%
+  \addto\captionsenglish{\renewcommand{\contentsname}{Table des matières}%
+    \renewcommand{\proofname}{Preuve}}%
+}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\headheight}{14pt}
+\setlist{itemsep=1pt,topsep=2pt}
+\renewcommand{\arraystretch}{1.35}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Design et ingénierie de l'innovation}
+\fancyhead[R]{\small A.U. 2026-2027}
+\fancyfoot[C]{\small\thepage}
+\hypersetup{colorlinks=true,linkcolor=black}
+
+% ---------- Encadrés (même style que les résumés de probabilités) ----------
+\tcbset{defstyle/.style={colback=blue!4,colframe=blue!50!black,fonttitle=\bfseries,breakable,left=4pt,right=4pt,top=2pt,bottom=2pt}}
+\newtcolorbox{definition}[1][]{defstyle,title={Définition\ifx\relax#1\relax\else\ (#1)\fi}}
+\newtcolorbox{methode}[1][]{defstyle,colback=red!3,colframe=red!50!black,title={Méthode\ifx\relax#1\relax\else\ (#1)\fi}}
+\newtcolorbox{exemple}{defstyle,colback=orange!5,colframe=orange!60!black,title={Exemple}}
+\newtcolorbox{remarque}{defstyle,colback=gray!8,colframe=gray!60,title={Remarque}}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Design et ingénierie de l'innovation}\\[6pt]
+{\large Résumé de cours --- Design Thinking et marketing digital (A.U. 2026-2027)}
+\end{center}
+\vspace{2pt}
+\tableofcontents
+\vspace{4pt}
+
+%=====================================================================
+\section{Design Thinking : les fondements}
+%=====================================================================
+
+\begin{definition}[Design Thinking]
+Méthode de résolution de problèmes créative et innovante qui place l'utilisateur au centre du processus. Elle est \textbf{empathique, itérative et collaborative}.
+\end{definition}
+
+\textbf{Repères :} Alex Osborn popularise le \emph{brainstorming} ; Herbert A. Simon fait du design une manière de penser (\emph{The Sciences of the Artificial}) ; Robert McKim développe la réflexion sur la pensée visuelle ; David Kelley (IDEO) en fait une méthode pratique d'innovation ; Tim Brown la diffuse. Cas célèbre : IDEO repense le caddie de supermarché en 5 jours (\emph{The Deep Dive}, ABC).
+
+\subsection{Les trois critères de Tim Brown}
+
+Une idée est validée à l'équilibre entre :
+\begin{itemize}
+  \item \textbf{désirabilité :} répond-elle aux attentes des utilisateurs ?
+  \item \textbf{faisabilité :} est-elle réalisable dans un avenir prévisible ?
+  \item \textbf{viabilité :} s'intègre-t-elle dans un modèle économique viable ?
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{@{}lp{5.6cm}p{6.2cm}@{}}
+\toprule
+ & \textbf{Business Thinking} & \textbf{Design Thinking}\\
+\midrule
+Objectif & pérennité, croissance, rentabilité (ROI) & produits utiles et désirables\\
+Approche & analytique, logique, données, planification & empathique, itérative, créative, visuelle\\
+Outils & études de marché, KPI, business model, roadmap, risques & empathie, définition, idéation, prototype, test\\
+Philosophie & viabilité et retour sur investissement & l'humain d'abord\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Trois phases, cinq étapes}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Phase} & \textbf{But} & \textbf{Étapes}\\
+\midrule
+Inspiration & trouver et définir le problème & 1. Empathie, 2. Définition\\
+Idéation & développer des idées & 3. Idéation\\
+Implémentation & concrétiser les meilleures idées & 4. Prototype, 5. Test\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Les trois phases se chevauchent : le processus n'est pas linéaire.
+
+%=====================================================================
+\section{Innovation, invention et créativité}
+%=====================================================================
+
+\begin{definition}[Les trois notions]
+\begin{itemize}
+  \item \textbf{Créativité :} produire une réponse originale et adaptée face à une situation nouvelle.
+  \item \textbf{Invention :} créer une méthode, une technique ou un dispositif qui n'existait pas.
+  \item \textbf{Innovation :} insérer une invention dans la société et les usages : elle trouve un marché et crée de la valeur.
+\end{itemize}
+\end{definition}
+
+\begin{remarque}
+Toute innovation repose sur une invention, mais toute invention ne donne pas lieu à une innovation.
+\end{remarque}
+
+\textbf{Cinq formes (Schumpeter) :} produit, procédé, service, marketing, organisationnelle.
+
+\textbf{Domaines d'application :} produit/service, procédé (production, logistique), commercialisation (prix, design, emballage, promotion), organisation (gestion, équipes, conditions de travail).
+
+\subsection{Types d'innovation}
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Habitudes de consommation} & \textbf{Technologie nouvelle} & \textbf{Technologie ancienne}\\
+\midrule
+nouvelles & de rupture & comportementale\\
+anciennes & technologique & incrémentale\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Le Double Diamant}
+
+Deux diamants : le premier explore le \textbf{problème}, le second développe la \textbf{solution}. Chacun alterne divergence (ouvrir) et convergence (choisir).
+
+\begin{center}
+\begin{tabular}{llp{9cm}}
+\toprule
+\textbf{Étape} & \textbf{Mode} & \textbf{Activités}\\
+\midrule
+1. Découvrir & divergence & immersion, observation, entretiens, tendances, concurrence\\
+2. Définir & convergence & synthèse, insights, formulation du problème, brief créatif\\
+3. Développer & divergence & idéation, brainstorming, sketchs\\
+4. Livrer & convergence & sélection, prototypage, tests, ajustements\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{exemple}
+La souris d'Apple : observer les difficultés avec l'ordinateur ; définir « comment le rendre accessible aux non-experts ? » ; explorer des dispositifs de pointage ; itérer puis lancer la souris avec le Macintosh (1984).
+\end{exemple}
+
+%=====================================================================
+\section{Étape 1 : l'empathie}
+%=====================================================================
+
+\begin{definition}[Empathie]
+Se mettre à la place de l'utilisateur, sans préjugés, pour comprendre ce qu'il \textbf{fait, pense, ressent} et ce qui le motive ou le freine. On cherche ses besoins \emph{explicites} (exprimés) et \emph{latents} (non formulés).
+\end{definition}
+
+\textbf{Apports :} identifier le vrai problème et les \emph{pain points}, favoriser l'innovation, réduire le risque d'échec, améliorer l'expérience utilisateur.
+
+\begin{methode}[Observation : comportements réels]
+Définir l'objectif ; observer dans le contexte naturel ; ne pas influencer ; noter actions, émotions, difficultés et opportunités (grille d'observation).
+\end{methode}
+
+\begin{methode}[Immersion : vivre l'expérience]
+Choisir le parcours ; le vivre comme l'utilisateur ; noter ses ressentis et questions ; repérer les points de douleur ; en tirer des insights.
+\end{methode}
+
+\begin{methode}[Entretien : besoins, motivations, frustrations]
+Préparer des questions \textbf{ouvertes} (QQOQCCP) et ordonner les thèmes ; se présenter, présenter le projet, mettre à l'aise ; écouter activement sans interrompre ; observer le non-verbal ; synthétiser ; remercier.
+\end{methode}
+
+\textbf{Règles d'or :} demander plusieurs fois « pourquoi » (les 5 pourquoi) ; « Racontez-moi la dernière fois que\dots » ; encourager les histoires ; accepter le silence ; rester neutre, ne pas suggérer ni juger ; pas de questions fermées ; pouvoir noter.
+
+\begin{remarque}
+L'objectif est de \textbf{comprendre} la personne, pas de la convaincre.
+\end{remarque}
+
+%=====================================================================
+\section{Étape 2 : la définition du problème}
+%=====================================================================
+
+Synthétiser observations et insights en un \textbf{énoncé de problème} clair, motivant et centré sur l'utilisateur : c'est le défi que l'équipe va relever.
+
+\begin{center}
+\begin{tabular}{lp{11cm}}
+\toprule
+\textbf{Outil} & \textbf{Rôle}\\
+\midrule
+Carte d'empathie & visualiser besoins, attentes, émotions et difficultés ; aligner l'équipe\\
+Persona & profil fictif mais réaliste, construit à partir des données d'empathie\\
+User journey map & parcours de l'utilisateur : actions, émotions, points de friction\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Les 6 cases de la carte d'empathie :} ce qu'il \emph{voit}, \emph{entend}, \emph{pense et ressent}, \emph{dit et fait} ; ses \emph{difficultés} (\emph{pains}) ; ses \emph{gains}.
+
+\textbf{Fiche persona :} âge, profession, situation, ville, bio, citation, besoins et attentes, frustrations et peurs, ce qu'il ne veut pas, technologies utilisées.
+
+%=====================================================================
+\section{Étape 3 : l'idéation}
+%=====================================================================
+
+\subsection{La créativité}
+
+En neurosciences : capacité à produire des idées \textbf{originales et pertinentes} dans un contexte donné. Elle est en partie innée, mais se travaille comme un muscle ; elle mobilise les deux hémisphères cérébraux.
+
+\textbf{Pensée divergente, 4 critères :} aisance (nombre d'idées), originalité (rareté), flexibilité (nombre de catégories), élaboration (niveau de détail).
+
+\textbf{Processus créatif :}
+\begin{center}
+\begin{tabular}{llp{8.5cm}}
+\toprule
+\textbf{Phase} & \textbf{Durée} & \textbf{Contenu}\\
+\midrule
+Imprégnation & longue & définir le problème, chercher les informations\\
+Incubation & longue & laisser mûrir, faire une pause\\
+Illumination & courte & l'idée émerge : la noter sans censure\\
+Évaluation & moyenne & vérifier la faisabilité, confronter au besoin, travailler la solution\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Apports :} solutions originales, collaboration, intelligence collective, différenciation, progrès.
+
+\textbf{Les 5 C de l'intelligence collective :} créativité, compassion, collaboration, communication, réflexion collective.
+
+\subsection{Les trois moments de l'idéation}
+
+\begin{enumerate}
+  \item \textbf{Divergence :} maximum d'idées, sans filtre ni jugement.
+  \item \textbf{Émergence (rebond) :} combiner et améliorer les idées des autres.
+  \item \textbf{Convergence :} trier, regrouper, garder 1 ou 2 idées (faisabilité, valeur pour l'utilisateur, originalité).
+\end{enumerate}
+
+\textbf{Techniques :} brainstorming (groupes de 5 à 7), brainwriting (ex. 6-3-5 : 6 participants, 3 idées, 5 min), braindrawing, SCAMPER, Crazy 8.
+
+\begin{methode}[Atelier Post-it]
+Une idée par Post-it ; la quantité d'abord ; zéro critique ; rebondir sur les idées des autres. On ne trie qu'à la fin, avec la carte de choix (\textbf{faisabilité} $\times$ \textbf{degré d'innovation}).
+\end{methode}
+
+\begin{methode}[Jeu des 4 couleurs]
+Toute l'équipe porte la même couleur au même moment :
+\begin{itemize}
+  \item \textbf{Rouge} (2 min) : émotions, intuitions, craintes, sans justification ;
+  \item \textbf{Noire} (3 min) : risques, failles, difficultés ;
+  \item \textbf{Verte} (4 min) : solutions créatives, interdit de dire « impossible » ;
+  \item \textbf{Bleue} (3 min) : organisation.
+\end{itemize}
+\end{methode}
+
+\subsection{L'ADN de l'idée : le cercle d'or (Simon Sinek)}
+
+On pense de l'intérieur vers l'extérieur (\emph{Start with Why}) :
+\begin{center}
+\begin{tabular}{llp{8.5cm}}
+\toprule
+\textbf{Cercle} & \textbf{Question} & \textbf{Exemple Apple}\\
+\midrule
+Why (centre) & raison d'être & remettre en question les normes, penser différemment\\
+How & manière d'agir & des produits beaux et faciles à utiliser\\
+What (extérieur) & produits et services & des ordinateurs, téléphones et tablettes\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{« People don't buy what you do; they buy why you do it. »} Le « pourquoi » clarifie la mission, cible le public, crée la confiance et distingue de la concurrence.
+
+%=====================================================================
+\section{Étapes 4 et 5 : prototyper et tester}
+%=====================================================================
+
+\subsection{Le prototypage}
+
+Rendre l'idée tangible pour \textbf{échouer vite et à moindre coût}, améliorer et mesurer la satisfaction. On peut prototyper un objet, un espace, une interaction humaine ou homme/machine.
+
+\textbf{Principes :} simple, peu coûteux, rapide (quelques heures à une semaine), itératif, plusieurs options, centré sur l'expérience utilisateur plus que sur la technique.
+
+\textbf{Techniques :} storyboard (dessins du contexte d'usage), maquette (papier, carton), construction Lego, wireframe (schéma d'une application ou d'un site).
+
+\subsection{Le test}
+
+Mettre le prototype entre les mains des utilisateurs pour savoir si l'idée vaut la peine, si elle sera utilisée et appréciée, et la faire évoluer.
+
+\begin{methode}[4 étapes]
+\begin{enumerate}
+  \item Préparer le scénario : objet du test, actions attendues, lieu, heure, explications.
+  \item Recruter des testeurs représentatifs de la cible.
+  \item Préparer les ressources : prototype, enregistreur, bloc-notes ; prévoir un observateur.
+  \item Documenter après chaque test (5 à 10 min) avant le suivant.
+\end{enumerate}
+\end{methode}
+
+\textbf{Matrice de feedback :} le plus aimé ; à améliorer ; pas compris ; nouvelles idées à considérer.
+
+%=====================================================================
+\section{Les fondements du marketing digital}
+%=====================================================================
+
+\begin{definition}[Marketing digital]
+Ensemble des techniques marketing utilisées sur les supports et canaux digitaux (Internet, mobiles, tablettes, GPS, objets connectés). Aussi appelé marketing numérique, e-marketing ou web marketing.
+\end{definition}
+
+\textbf{Objectifs :} attirer, acquérir, fidéliser. \textbf{Avantages :} interaction directe, coûts réduits, ciblage précis, visibilité, personnalisation, international, fidélisation.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Critère} & \textbf{Traditionnel} & \textbf{Digital}\\
+\midrule
+Support & hors ligne & en ligne\\
+Ciblage & différencié & personnalisé\\
+Planification & lente, irréversible & instantanée, agile\\
+Relation client & unidirectionnelle & multidirectionnelle\\
+Performance & difficile à mesurer & facilement mesurable (\emph{data-driven})\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Inbound et outbound}
+
+\begin{center}
+\begin{tabular}{p{7.3cm}p{7.3cm}}
+\toprule
+\textbf{Inbound} (le client vient à vous) & \textbf{Outbound} (vous allez vers lui)\\
+\midrule
+communication interactive & communication à sens unique\\
+ROI pérenne & ROI rapide\\
+centré sur le client & centré sur le produit\\
+réseaux sociaux, contenu, pop-ups, call to action, SEM & TV, radio, presse, télémarketing, catalogues, flyers\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Les leviers : Owned, Paid, Earned}
+
+\begin{center}
+\begin{tabular}{lp{5.5cm}p{6.8cm}}
+\toprule
+\textbf{Média} & \textbf{Principe} & \textbf{Exemples}\\
+\midrule
+Owned & contrôlé par l'entreprise & site, newsletter, application, page Facebook\\
+Paid & visibilité payante & référencement payant, bannières, publicité sponsorisée\\
+Earned & notoriété gagnée, non contrôlée & presse, posts d'influenceurs, partages, commentaires\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Le cyberconsommateur}
+
+\begin{definition}[Cyberconsommateur]
+Consommateur qui effectue sur Internet au moins une étape de l'achat : recherche, comparaison, choix, commande, paiement ou évaluation post-achat.
+\end{definition}
+
+\begin{center}
+\begin{tabular}{lp{11.8cm}}
+\toprule
+\textbf{Profil} & \textbf{Traits}\\
+\midrule
+Basics & peu de temps en ligne, infos pratiques, méfiants envers l'e-commerce\\
+Companions & 15--24 ans, sites communautaires et ludiques, achètent rarement\\
+Sweet Homes & flânent et font leurs courses en ligne (cuisine, cosmétiques, mode)\\
+Traders & passionnés de finance, opérations boursières en ligne\\
+Experts & connaisseurs, usages multiples, achètent volontiers en ligne\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Le parcours client en trois étapes}
+
+\begin{center}
+\begin{tabular}{lp{5.5cm}p{6.3cm}}
+\toprule
+\textbf{Étape} & \textbf{Le client\dots} & \textbf{Contenu adapté}\\
+\midrule
+Prise de conscience & découvre son besoin & défis du persona, sans promouvoir la marque\\
+Examen & recherche et compare des solutions & comparatifs, guides, vidéos explicatives\\
+Décision & choisit (prix, valeur, disponibilité, SAV) & témoignages, essais gratuits, démonstrations\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%=====================================================================
+\section{La stratégie marketing digitale}
+%=====================================================================
+
+\begin{definition}[Stratégie marketing digitale]
+Ensemble \textbf{cohérent} de décisions visant des objectifs marketing précis grâce aux canaux numériques. Présence digitale $\neq$ stratégie digitale.
+\end{definition}
+
+\begin{methode}[5 étapes]
+(1) Définir les objectifs ; (2) identifier la cible ; (3) choisir les leviers ; (4) choisir le contenu ; (5) mesurer (KPI) et optimiser.
+\end{methode}
+
+\subsection{Objectifs}
+
+\textbf{Tunnel :} inconnu $\to$ \emph{attirer} $\to$ visiteur $\to$ \emph{convertir} $\to$ prospect $\to$ \emph{vendre} $\to$ client $\to$ \emph{fidéliser} $\to$ ambassadeur. Garder un client coûte 5 à 10 fois moins cher qu'en acquérir un (Reichheld, 1996).
+
+\textbf{SMART :} \textbf{S}pécifique (action précise), \textbf{M}esurable (indicateur), \textbf{A}tteignable (moyens disponibles), \textbf{R}éaliste (cohérent avec le persona et le marché), \textbf{T}emporel (échéance).
+
+\begin{exemple}
+« Attirer 500 visiteurs qualifiés par mois sur la landing page de l'agence de voyage d'ici 3 mois. »
+\end{exemple}
+
+\subsection{Cible et parcours client}
+
+Le \textbf{buyer persona} représente le client à attirer, convertir et fidéliser.
+
+\begin{definition}[Customer Journey]
+Processus itératif décrivant l'expérience du client au fil du temps et des points de contact, de la prise de conscience au post-achat (Lemon et Verhoef, 2016).
+\end{definition}
+
+\begin{center}
+\small
+\begin{tabular}{llp{4.2cm}p{5.6cm}}
+\toprule
+\textbf{Étape} & \textbf{Émotion} & \textbf{Points de contact} & \textbf{Contenu}\\
+\midrule
+Découverte & curiosité & publicités, réseaux sociaux, bouche-à-oreille & articles, posts, infographies, teasers, podcasts\\
+Considération & réflexion & site web, blog, avis, comparateurs & études de cas, comparatifs, webinaires, livres blancs\\
+Achat & confiance & boutique en ligne, magasin & démos, essai gratuit, offres limitées, avis vérifiés\\
+Fidélisation & satisfaction & service client, newsletter, enquêtes & tutoriels, conseils, support, checklists\\
+Recommandation & fierté & réseaux sociaux, parrainage, avis & parrainage, concours, défis, témoignages\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Leviers : SEO, SEA, SMO}
+
+\begin{center}
+\small
+\begin{tabular}{p{3.2cm}p{5.8cm}p{5.8cm}}
+\toprule
+\textbf{Levier} & \textbf{Avantages} & \textbf{Inconvénients}\\
+\midrule
+\textbf{SEO} : référencement naturel & trafic gratuit ou peu coûteux, durable, inspire confiance & résultats lents, contenu à entretenir, classement non garanti, algorithmes changeants\\
+\textbf{SEA} : référencement payant (Google Ads) & visibilité immédiate, ajustable en temps réel, ROI vite mesuré & trafic nul à l'arrêt du budget, dépendance à la régie, enchères concurrentielles\\
+\textbf{SMO} : médias sociaux & dialogue direct, trafic complémentaire, aide le SEO, ambassadeurs & pas adapté à tous les secteurs, portée organique en baisse, risque de \emph{bad buzz}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Contenu}
+
+\textbf{Critères de choix :} objectif, buyer persona, étape du parcours, canal.
+
+\textbf{7 formats :} publications statiques ; carrousels ; vidéos courtes (Reels, TikTok, Shorts) ; vidéos longues (webinaires, interviews, podcasts) ; contenus éditoriaux (blog, newsletter, livres blancs) ; stories éphémères ; contenus générés par les utilisateurs (UGC : avis, unboxing).
+
+\subsection{KPI}
+
+\begin{center}
+\begin{tabular}{lp{11.5cm}}
+\toprule
+\textbf{Famille} & \textbf{Indicateurs}\\
+\midrule
+Acquisition & visiteurs, prospects, prospects actifs, taux de clics\\
+Conversion & taux de conversion, taux de rebond, pages vues par visite, temps passé\\
+Revenu & chiffre d'affaires, ROI, coût d'acquisition client\\
+Fidélisation & taux de fidélité, attrition (\emph{churn}), \emph{Customer Lifetime Value}, satisfaction\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{remarque}
+Un objectif SMART appelle toujours au moins un KPI : sinon il n'est pas mesurable.
+\end{remarque}
+
+%=====================================================================
+\section{Créer du contenu avec l'IA générative}
+%=====================================================================
+
+\begin{definition}[Marketing de contenu]
+Produire et \textbf{distribuer} des contenus de qualité répondant aux besoins d'une cible précise, afin de l'attirer, l'engager et la fidéliser.
+\end{definition}
+
+\textbf{Identité de marque d'abord :} nom, logo, slogan, ton, couleurs.
+
+\begin{exemple}
+Prompt : « Propose 10 slogans courts et percutants (5 mots maximum) pour une marque nommée [NOM], dont la mission est [MISSION] et les valeurs sont [VALEURS]. Le ton doit être [TON] et s'adresser à [CIBLE]. »
+\end{exemple}
+
+\textbf{Méthode :} enchaîner plusieurs outils (texte $\to$ visuel $\to$ mise en forme $\to$ vidéo) avec des prompts précis et \textbf{itératifs}.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Outil} & \textbf{Usage}\\
+\midrule
+Perplexity & tendances de recherche, vérification des chiffres\\
+ChatGPT / Claude & idées, textes, emails, FAQ\\
+Canva AI, Ideogram, Firefly & visuels\\
+Gamma & maquettes de pages et supports\\
+Napkin AI & bénéfices transformés en schémas\\
+CapCut AI & vidéos courtes sous-titrées\\
+Notion AI & calendrier éditorial, bibliothèque de CTA\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Les quatre objectifs}
+
+\begin{center}
+\small
+\begin{tabular}{p{2.3cm}p{4.3cm}p{3.8cm}p{4.2cm}}
+\toprule
+\textbf{Objectif} & \textbf{Canaux} & \textbf{Livrable du sprint (20 min)} & \textbf{Erreurs à éviter}\\
+\midrule
+\textbf{Attirer} : trafic qualifié & SEO/blog, réseaux sociaux, YouTube, Google Business Profile, publicité, influence & un insight décliné en 3 formats pour 3 canaux, avec un visuel & copier la première réponse de l'IA ; formats déconnectés\\
+\textbf{Convertir} : visiteurs en prospects & landing page, lead magnet, formulaire, chatbot, inscription newsletter & landing page (titre, bénéfices, preuve, CTA) et lead magnet & plusieurs CTA ; parler du produit plutôt que du bénéfice ; formulaire long\\
+\textbf{Vendre} : prospects en clients & email, Meta/Google Ads, page produit, témoignages, FAQ, démo & email de relance, 3 questions de FAQ, visuel publicitaire & fausse urgence ; objections génériques ; message incohérent\\
+\textbf{Fidéliser} : relation durable & newsletter, communauté, ambassadeurs, tutoriels, marketing automation & newsletter et calendrier éditorial sur 4 semaines & calendrier seulement promotionnel ; newsletter sans trame\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Repères :} formulaire de 2 à 3 champs ; un seul CTA principal ; un seul message de conversion ; équilibre valeur/promotion d'environ 80/20.
+
+\textbf{Livrable final du groupe :} logo et slogan ; contenus Attirer, Convertir, Conclure, Fidéliser ; publications Facebook, Instagram, LinkedIn, TikTok, YouTube, X ; article de blog SEO, newsletter, email marketing, landing page ; campagne publicitaire avec visuels IA.
+
+\end{document}
